@@ -109,7 +109,7 @@ with tab_machines:
 # ----------------------------------------------------------------------------- time of day
 with tab_time:
     st.subheader("Cheap hours are clean hours")
-    st.markdown("Around midday, solar power pushes both the **price** and the **CO₂ per kWh** down — "
+    st.markdown("Around midday, solar power pushes both the **price** and the **CO₂ per kWh** down, "
                 "especially from April to September. The workshop's shift (≈ 05:00–15:00) starts in the "
                 "expensive morning peak.")
     season_scale = alt.Scale(domain=["Summer (Apr-Sep)", "Winter (Oct-Mar)"], range=[ORANGE, BLUE])
@@ -166,7 +166,7 @@ with tab_fc:
         fc = load("forecast").sort_values("MAE")
         st.subheader("Do we need machine learning to plan?")
         st.markdown("Planning a week ahead needs a **forecast** of prices 2–7 days out. A simple 7-day average "
-                    "was as accurate as LightGBM — and captured more of the possible saving, because ranking the "
+                    "was as accurate as LightGBM, and captured more of the possible saving, because ranking the "
                     "hours of a day correctly matters more than the exact price.")
         l, r = st.columns(2)
         y_model = alt.Y("model:N", sort=None, title=None, axis=alt.Axis(labelLimit=220),
@@ -196,5 +196,5 @@ with st.sidebar:
                 "- Machines: SPARK, KIT Karlsruhe (2026), CC BY 4.0")
     st.markdown("### Read with care")
     st.markdown("Wholesale price only (grid fees and taxes come on top). CO₂ uses average life-cycle emission "
-                "factors of German generation — good for comparing schedules, not an official footprint. "
+                "factors of German generation. Good for comparing schedules, but not an official footprint. "
                 "Standby switch-off must be confirmed with the machine operators.")

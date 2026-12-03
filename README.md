@@ -14,9 +14,9 @@ electricity prices (Oct 2025 – Sep 2026), and tested what the workshop could r
 | | |
 |---|---|
 | Electricity cost today (wholesale) | **€10,573 / year** for 100 MWh |
-| Energy used as **standby** (nights, weekends) | **48%** — €5,072 / year while nothing is produced |
+| Energy used as **standby** (nights, weekends) | **48%** (€5,072 / year while nothing is produced) |
 | Theoretical maximum from load shifting | €2,157 / year |
-| **Realistic** saving from load shifting | €337 / year — only **16%** of the theoretical maximum |
+| **Realistic** saving from load shifting | €337 / year, only **16%** of the theoretical maximum |
 | **Recommended action plan** | **€3,298 / year (31% of the bill)** and **11.3 t CO₂ (33%)** |
 
 1. **The biggest problem is not *when* machines run, but that some never switch off.** One milling machine
@@ -62,7 +62,7 @@ Every assumption and decision (with alternatives and reasons) is documented in t
 - **Validation before modelling:** extreme prices (−500 / +747 €/MWh) checked against the calendar and kept as real
   market events; small negative power readings treated as sensor noise.
 - **Upper bound before optimisation:** estimate the theoretical maximum first, so a small business case can be
-  stopped early — then compare it with what is realistically possible.
+  stopped early, then compare it with what is realistically possible.
 - **Leakage-free forecasting:** features restricted to information available on the planning day, rolling-origin
   backtest with a 7-day gap, and evaluation by **business value** (saving captured), not only by error.
 - **Simple where simple is enough:** the shift decision has 5 options per week, so full enumeration replaced
@@ -71,10 +71,10 @@ Every assumption and decision (with alternatives and reasons) is documented in t
 
 ## Limitations
 
-- Wholesale price only — grid fees, taxes and levies come on top and would raise the absolute € values.
+- Wholesale price only: grid fees, taxes and levies come on top and would raise the absolute € values.
 - Machine data from 2024 is replayed against 2025/26 prices (same week of the year, weekday and time of day).
 - Standby switch-off and later shifts must be confirmed with operators and workers before acting.
-- CO₂ uses average (not marginal) emission factors — suitable for comparing schedules, not an official footprint.
+- CO₂ uses average (not marginal) emission factors. Good for comparing schedules, but not an official footprint.
 - Price forecasts use no weather data; weather forecasts would be the most valuable improvement.
 
 ## Project structure
@@ -108,6 +108,6 @@ streamlit run dashboard/app.py
 ---
 **Author:** Swaroop Jadhav · MSc Machine Learning & Data Analytics, Hochschule Aalen
 
-*Data: day-ahead prices — Bundesnetzagentur | SMARD.de via Energy-Charts (Fraunhofer ISE), CC BY 4.0;
-generation mix — Energy-Charts (Fraunhofer ISE), CC BY 4.0; machine data — SPARK, Sievers, Bischof, Simon, Blank,
+*Data: day-ahead prices from Bundesnetzagentur | SMARD.de via Energy-Charts (Fraunhofer ISE), CC BY 4.0;
+generation mix from Energy-Charts (Fraunhofer ISE), CC BY 4.0; machine data from SPARK, Sievers, Bischof, Simon, Blank,
 KIT (2026), CC BY 4.0, and HIPE, Bischof et al., KIT, CC BY 4.0.*
